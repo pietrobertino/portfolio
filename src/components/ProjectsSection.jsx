@@ -8,7 +8,7 @@ import Reveal from './Reveal';
 
 export default function ProjectsSection() {
     const { t, lang } = useLanguage();
-    const text = t.home.projects;
+    const text = t.projects;
 
     const [over, setOver] = useState(false);
     const mx = useMotionValue(-200);

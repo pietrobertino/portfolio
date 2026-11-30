@@ -1,3 +1,5 @@
+import projects from "./projects";
+
 const texts = {
     it: {
         header: {
@@ -34,6 +36,11 @@ const texts = {
                 title2: 'Oppure copia l’indirizzo:',
                 title3: 'o il numero:'
             }
+        },
+        projects: {
+            title: 'Progetti',
+            subtitle: 'Una selezione dei miei lavori recenti.',
+            btn: 'Visita il sito'
         },
         footer: {
             stack: 'Costruito con React'
@@ -84,6 +91,11 @@ const texts = {
                 title2: 'Or copy the email:',
                 title3: 'or the phone number:'
             }
+        },
+        projects: {
+            title: 'Projects',
+            subtitle: 'A selection of my recent works.',
+            btn: 'Visit site'
         },
         footer: {
             stack: 'Built with React'

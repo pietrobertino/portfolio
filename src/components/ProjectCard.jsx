@@ -3,10 +3,11 @@ import { ArrowUpRight } from 'react-bootstrap-icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import Reveal from './Reveal';
 
-const CTA = { it: 'Visita il sito', en: 'Visit the site' };
+
 
 export default function ProjectCard({ projectObj, index = 0 }) {
-    const { lang } = useLanguage();
+    const { t, lang } = useLanguage();
+    const text = t.projects;
 
     const right = index % 2 === 1;          // i progetti dispari hanno il testo a destra
     const from = right ? 'right' : 'left';
@@ -43,7 +44,7 @@ export default function ProjectCard({ projectObj, index = 0 }) {
 
                     <Reveal from={from} delay={0.4}>
                         <span className="project-panel__cta">
-                            {CTA[lang] ?? CTA.it}
+                            {text.btn}
                             <ArrowUpRight size={18} />
                         </span>
                     </Reveal>
