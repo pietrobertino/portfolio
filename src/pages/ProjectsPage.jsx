@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import ProjectsSection from '../components/ProjectsSection';
+import SubNav from '../components/SubNav';
+import projects from '../data/projects';
 import { usePage } from '../contexts/PageContext';
+
+const PROJECTS_NAV = projects.map((p) => ({ id: `project-${p.slug}`, label: p.title }));
 
 export default function ProjectsPage() {
     const { setHomePage } = usePage();
@@ -9,5 +13,10 @@ export default function ProjectsPage() {
         setHomePage(false);
     }, []);
 
-    return <ProjectsSection />;
+    return (
+        <>
+            <SubNav items={PROJECTS_NAV} />
+            <ProjectsSection />
+        </>
+    );
 }

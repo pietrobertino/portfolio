@@ -6,6 +6,8 @@ import AboutStack from '../components/AboutStack';
 import AboutPath from '../components/AboutPath';
 import AboutOutsideCode from '../components/AboutOutsideCode';
 import AboutLinks from '../components/AboutLinks';
+import SubNav from '../components/SubNav';
+import { ABOUT_NAV } from '../data/subnav';
 
 export default function AboutPage() {
     const { setHomePage } = usePage();
@@ -17,6 +19,7 @@ export default function AboutPage() {
 
     return (
         <>
+            <SubNav items={ABOUT_NAV} />
             <AboutIntro title={t.about.title} />
             <AboutStack />
             <AboutPath />
@@ -25,3 +28,5 @@ export default function AboutPage() {
         </>
     );
 }
+
+

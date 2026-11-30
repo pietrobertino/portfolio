@@ -16,18 +16,8 @@ export default function ProjectCard({ projectObj, index = 0 }) {
     const Tag = external ? 'a' : Link;
     const linkProps = { href: projectObj.link_demo, target: '_blank', rel: 'noopener noreferrer' }
 
-    // Qui lascerei parlare soprattutto il lavoro. Se puoi, per ogni progetto mostra:
-
-    // Cosa hai realizzato.
-
-    // Quali problemi hai risolto.
-
-    // Le tecnologie utilizzate.
-
-    // Una breve descrizione delle scelte progettuali.
-
     return (
-        <Tag className={`project-panel${right ? ' project-panel--right' : ''}`} {...linkProps}>
+        <Tag id={`project-${projectObj.slug}`} className={`project-panel${right ? ' project-panel--right' : ''}`} {...linkProps}>
             <img className="project-panel__img" src={projectObj.img} alt="" loading="lazy" />
             <div className="project-panel__shade" />
 
@@ -62,3 +52,4 @@ export default function ProjectCard({ projectObj, index = 0 }) {
         </Tag>
     );
 }
+

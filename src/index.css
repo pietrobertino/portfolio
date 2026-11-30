@@ -3460,3 +3460,66 @@ a.journey-card:focus-visible,
 }
 
 /* #endregion Site Cursor */
+
+
+/* Seconda navbar */
+.subnav {
+    position: fixed;
+    top: calc(72px + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    z-index: 19;
+    background: rgba(14, 11, 22, .8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.subnav__list {
+    position: relative;
+    display: flex;
+    gap: .25rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: .55rem 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.subnav__list::-webkit-scrollbar {
+    display: none;
+}
+
+.subnav__link {
+    display: block;
+    padding: .4rem .95rem;
+    font-size: .85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--text-muted);
+    border-radius: 20px;
+    transition: color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.subnav__link:hover {
+    color: var(--text);
+}
+
+.subnav__link.is-active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px rgba(155, 140, 255, .4);
+}
+
+/* le sezioni non finiscono sotto la seconda navbar quando ci scorri */
+section[id],
+.project-panel[id] {
+    scroll-margin-top: 52px;
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .subnav__link {
+        transition: none;
+    }
+}

@@ -6,7 +6,7 @@ import Reveal from './Reveal';
 
 export default function AboutPath() {
     return (
-        <section className="about-block journey">
+        <section id="percorso" className="about-block journey">
             <div className="container">
                 <div className="about-head">
                     <Reveal as="h2" from="up" className="section-title">Un percorso, non un piano prestabilito</Reveal>

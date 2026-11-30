@@ -7,6 +7,8 @@ import { useEffect } from "react"
 import { usePage } from "../contexts/PageContext"
 import WorkflowSection from "../components/WorkflowSection"
 import WhyMeSection from "../components/WhyMeSection"
+import SubNav from "../components/SubNav"
+import { HOME_NAV } from "../data/subnav"
 
 
 export default function HomePage() {
@@ -41,6 +43,7 @@ export default function HomePage() {
 
     return (
         <>
+            <SubNav items={HOME_NAV} />
             <HeroSpace />
             <ServicesSection />
             <WorkflowSection />

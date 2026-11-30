@@ -22,7 +22,7 @@ const LINKS = [
 
 export default function AboutLinks() {
     return (
-        <section className="about-block">
+        <section id="link" className="about-block">
             <div className="container">
                 <div className="about-head">
                     <Reveal as="h2" from="up" className="section-title">Altro su di me</Reveal>

@@ -18,7 +18,7 @@ export default function AboutIntro({ title }) {
     const paragraphs = INTRO[lang] ?? INTRO.it;
 
     return (
-        <section className="about-split about-split--intro">
+        <section id="intro" className="about-split about-split--intro">
             <Reveal from="left" className="h-100">
                 <AboutMedia
                     src="/pictures/foto_di_me_2.jpg"

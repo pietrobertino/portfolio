@@ -5,6 +5,7 @@ import {
 } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
+import { scrollToSection } from '../utils/scrollToSection';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -93,7 +94,16 @@ export default function HeroSpace() {
 
                     <motion.div className="d-flex gap-3 flex-wrap" variants={fromLeft}>
                         <Link to={`/${lang}/projects`} className="btn btn-accent px-4 py-2">{text.btn1}</Link>
-                        <a href="#contatti" className="btn btn-outline-accent px-4 py-2">{text.btn2}</a>
+                        <a
+                            href="#contatti"
+                            className="btn btn-outline-accent px-4 py-2"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                scrollToSection('contatti');
+                            }}
+                        >
+                            {text.btn2}
+                        </a>
                     </motion.div>
 
                     <motion.span className="hero-badge" variants={fromLeft}>

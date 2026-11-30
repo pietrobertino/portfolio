@@ -35,7 +35,7 @@ const interests = [
 
 export default function AboutOutsideCode() {
     return (
-        <section className="about-outside">
+        <section id="fuori-dal-codice" className="about-outside">
             <div className="container about-head">
                 <Reveal as="h2" from="up" className="section-title">Fuori dal codice</Reveal>
                 <Reveal as="p" from="up" delay={0.1} className="section-sub">

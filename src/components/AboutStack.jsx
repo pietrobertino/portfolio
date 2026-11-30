@@ -19,7 +19,7 @@ const STACK = [
 
 export default function AboutStack() {
     return (
-        <section className="about-block">
+        <section id="stack" className="about-block">
             <div className="container">
                 <div className="about-head">
                     <Reveal as="h2" from="up" className="section-title">Le tecnologie che uso</Reveal>

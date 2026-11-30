@@ -10,8 +10,8 @@ const texts = {
         home: {
             hero: {
                 text1: 'Ciao, sono Pietro.',
-                text2: 'Realizzo siti e web app che portano clienti al tuo business.',
-                text3: '',
+                text2: 'Creo software e applicazioni web per semplificare il lavoro delle aziende.',
+                text3: 'Realizzo gestionali, strumenti digitali e soluzioni personalizzate per automatizzare processi e risolvere problemi concreti.',
                 btn1: 'Guarda i lavori',
                 btn2: 'Mettitiamoci in contatto',
             },
