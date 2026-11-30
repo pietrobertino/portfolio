@@ -2,14 +2,8 @@ import services from "../data/services";
 import { useLanguage } from "../contexts/LanguageContext"
 import ServiceCard from "./ServiceCard";
 import Reveal from "./Reveal";
-import { Phone, Speedometer2, Person, Code } from "react-bootstrap-icons";
+import descCards from "../data/descCards";
 
-const descCards = [
-    { icon: <Phone size={64} />, title: 'Responsiveness', desc: 'Funziona bene su smartphone, tablet e desktop.' },
-    { icon: <Speedometer2 size={64} />, title: 'Performance', desc: 'Siti veloci, senza caricamenti eterni.' },
-    { icon: <Person size={64} />, title: 'Usabilità', desc: 'Navigazione intuitiva, senza labirinti digitali.' },
-    { icon: <Code size={64} />, title: 'Codice', desc: 'Soluzioni curate, organizzate e facili da mantenere.' },
-];
 
 export default function ServicesSection() {
 
@@ -37,23 +31,27 @@ export default function ServicesSection() {
                 </div>
                 <div className="features text-center">
                     <div className="features-divider" aria-hidden="true" />
-                    <Reveal as="h3" from="left" className="section-title desc-title">Non solo un bel sito</Reveal>
+                    <Reveal as="h3" from="left" className="section-title desc-title">{text.title2}</Reveal>
 
                     <ul className="services-grid desc-list">
-                        {descCards.map(card => (
-                            <li key={card.title} className="project-card service-card desc-card" tabIndex={0}>
-                                <div className="desc-card-inner">
-                                    <div className="desc-card-front">
-                                        {card.icon}
-                                        <h4>{card.title}</h4>
+                        {descCards[lang].map(card => {
+                            const Icon = card.icon;
+                            return ((
+
+                                <li key={card.title} className="project-card service-card desc-card" tabIndex={0}>
+                                    <div className="desc-card-inner">
+                                        <div className="desc-card-front">
+                                            <Icon size={64} />
+                                            <h4>{card.title}</h4>
+                                        </div>
+                                        <div className="desc-card-back">
+                                            <h3 aria-hidden="true">{card.title}</h3>
+                                            <p className="desc">{card.desc}</p>
+                                        </div>
                                     </div>
-                                    <div className="desc-card-back">
-                                        <h3 aria-hidden="true">{card.title}</h3>
-                                        <p className="desc">{card.desc}</p>
-                                    </div>
-                                </div>
-                            </li>
-                        ))}
+                                </li>
+                            ))
+                        })}
                     </ul>
                 </div>
             </div>

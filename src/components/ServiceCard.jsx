@@ -1,16 +1,15 @@
 import { useRef } from 'react';
-import { Window, Cart3, Terminal, PlayFill, ArrowRight } from 'react-bootstrap-icons';
+import { PlayFill, ArrowRight } from 'react-bootstrap-icons';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const ICONS = [Window, Cart3, Terminal];
 const CTA = { it: 'Parliamone', en: "Let's talk" };
 
 export default function ServiceCard({ serviceObj, index = 0 }) {
     const { lang } = useLanguage();
     const cardRef = useRef(null);
     const videoRef = useRef(null);
-    const Icon = ICONS[index % ICONS.length];
     const hasVideo = Boolean(serviceObj.video);
+    const Icon = serviceObj.icon;
 
     const play = () => videoRef.current?.play()?.catch(() => { });
     const stop = () => {

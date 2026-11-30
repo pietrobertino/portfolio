@@ -1,44 +1,37 @@
 import { useState } from 'react';
-import { Whatsapp, EnvelopeAtFill, ArrowUpRight, Copy, Check2 } from 'react-bootstrap-icons';
+import { ArrowUpRight, Copy, Check2 } from 'react-bootstrap-icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import Reveal from './Reveal';
+import channels from '../data/channels';
 
 const EMAIL = 'bertinopietro20@gmail.com';
-const message = encodeURIComponent('Ciao, avrei bisogno di un sito web! ');
+const PHONE = '+393703147020';
 
-const channels = [
-    {
-        key: 'whatsapp',
-        icon: Whatsapp,
-        label: 'WhatsApp',
-        title: 'Scrivimi su WhatsApp',
-        href: `https://wa.me/393703147020?text=${message}`,
-        external: true,
-        from: 'left',
-    },
-    {
-        key: 'mail',
-        icon: EnvelopeAtFill,
-        label: 'Email',
-        title: 'Sentiamoci via mail',
-        href: `mailto:${EMAIL}`,
-        external: false,
-        from: 'right',
-    },
-];
+
 
 export default function ContactsSection() {
-    const { t } = useLanguage();
+    const { t, lang } = useLanguage();
     const text = t.home.contact;
-    const [copied, setCopied] = useState(false);
+    const [mailCopied, setMailCopied] = useState(false);
+    const [phoneCopied, setPhoneCopied] = useState(false);
 
     const copyEmail = async () => {
         try {
             await navigator.clipboard.writeText(EMAIL);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
+            setMailCopied(true);
+            setTimeout(() => setMailCopied(false), 1000);
         } catch {
             // clipboard non disponibile: l'utente può usare il link mail
+        }
+    };
+
+    const copyNumber = async () => {
+        try {
+            await navigator.clipboard.writeText(PHONE);
+            setPhoneCopied(true);
+            setTimeout(() => setPhoneCopied(false), 1000);
+        } catch {
+            // clipboard non disponibile: l'utente può usare il link telefono
         }
     };
 
@@ -49,11 +42,16 @@ export default function ContactsSection() {
                 <Reveal as="p" from="left" delay={0.1} className="section-sub">{text.subtitle}</Reveal>
 
                 <div className="contact-grid">
-                    {channels.map((c, i) => {
+                    {channels[lang].map((c, i) => {
                         const Icon = c.icon;
 
                         return (
-                            <Reveal key={c.key} from={c.from} delay={i * 0.1} className="h-100">
+                            <Reveal
+                                key={c.key}
+                                from={c.from}
+                                delay={i * 0.1}
+                                className={`h-100 contact-grid__item contact-grid__item--${i}`}
+                            >
                                 <a
                                     className={`contact-card contact-card--${c.key}`}
                                     href={c.href}
@@ -76,15 +74,25 @@ export default function ContactsSection() {
                 </div>
 
                 <Reveal from="up" delay={0.25} className="contact-copy-wrap">
-                    <span>Oppure copia l’indirizzo:</span>
+                    <span>{text.title2}</span>
                     <button
                         type="button"
-                        className={`contact-copy${copied ? ' is-copied' : ''}`}
+                        className={`contact-copy${mailCopied ? ' is-copied' : ''}`}
                         onClick={copyEmail}
                     >
                         {EMAIL}
-                        {copied ? <Check2 size={16} /> : <Copy size={16} />}
-                        <span className="visually-hidden" aria-live="polite">{copied ? 'Copiato' : ''}</span>
+                        {mailCopied ? <Check2 size={16} /> : <Copy size={16} />}
+                        <span className="visually-hidden" aria-live="polite">{mailCopied ? 'Copiato' : ''}</span>
+                    </button>
+                    <span>{text.title3}</span>
+                    <button
+                        type="button"
+                        className={`contact-copy${phoneCopied ? ' is-copied' : ''}`}
+                        onClick={copyNumber}
+                    >
+                        {PHONE}
+                        {phoneCopied ? <Check2 size={16} /> : <Copy size={16} />}
+                        <span className="visually-hidden" aria-live="polite">{phoneCopied ? 'Copiato' : ''}</span>
                     </button>
                 </Reveal>
             </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import workflow from '../data/workflow';
 import Reveal from './Reveal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const DESKTOP = '(min-width: 768px)';
 const LINE_X = 14; // posizione della linea su mobile (px)
@@ -12,6 +13,9 @@ export default function WorkflowSection() {
     const [geo, setGeo] = useState(null);   // { w, h, d, nodes }
     const [active, setActive] = useState(-1);
     const [desktop, setDesktop] = useState(() => window.matchMedia(DESKTOP).matches);
+
+    const { t, lang } = useLanguage();
+    const text = t.home.workflow;
 
     // Segue il cambio di breakpoint
     useEffect(() => {
@@ -124,8 +128,8 @@ export default function WorkflowSection() {
     return (
         <section id="workflow" className="border-top-section py-5">
             <div className="container">
-                <Reveal as="h2" from="left" className="section-title">Il mio approccio</Reveal>
-                <Reveal as="p" from="left" delay={0.1} className="section-sub">Come lavoriamo insieme?</Reveal>
+                <Reveal as="h2" from="left" className="section-title">{text.title}</Reveal>
+                <Reveal as="p" from="left" delay={0.1} className="section-sub">{text.subtitle}</Reveal>
 
                 <div className="workflow" ref={wrapRef}>
                     {geo && (
@@ -155,7 +159,7 @@ export default function WorkflowSection() {
                     )}
 
                     <ol className="workflow-list">
-                        {workflow.map((step, i) => (
+                        {workflow[lang].map((step, i) => (
                             <li key={step.number} className="workflow-item">
                                 <Reveal from={desktop ? (i % 2 === 0 ? 'left' : 'right') : 'up'}>
                                     <div
