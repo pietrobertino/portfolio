@@ -3,41 +3,53 @@ const path = [
         id: 'boolean',
         title: 'Corso di sviluppo web full stack',
         org: 'Boolean Careers',
-        period: '',                       // es. '2025'
-        text: 'Percorso intensivo per diventare sviluppatore web, con progetti reali svolti in team.',
+        period: '2026',                       // es. '2025'
+        text: {
+            it: 'Percorso intensivo per diventare sviluppatore web, con progetti reali svolti in team.',
+            en: ''
+        },
         url: 'https://boolean.careers',
-        color: '#ff6b57',
-        logo: '',
+        color: '#007aff',
+        logo: 'boolean.png',
     },
     {
         id: 'comau',
         title: 'Corso di programmazione',
         org: 'Comau',
-        period: '',
-        text: 'Il primo contatto strutturato con il mondo della programmazione.',
+        period: '2022',
+        text: {
+            it: 'Il primo contatto strutturato con il mondo della programmazione.',
+            en: ''
+        },
         url: 'https://www.comau.com',
-        color: '#3aa0ff',
-        logo: '',
+        color: '#0046ad',
+        logo: 'comau.jpg',
     },
     {
         id: 'ingegneria',
         title: 'Studi in Ingegneria',
-        org: 'Università',               // scrivi il nome dell'ateneo
-        period: '',
-        text: 'Formazione tecnica e metodo analitico, che porto nel modo in cui affronto i problemi.',
-        url: '',                          // link all'ateneo
-        color: '#f4cd72',
-        logo: '',
+        org: 'Politecnico di Torino',               // scrivi il nome dell'ateneo
+        period: '2022 - 2024',
+        text: {
+            it: 'Formazione tecnica e metodo analitico, che porto nel modo in cui affronto i problemi.',
+            en: ''
+        },
+        url: 'https://www.polito.it/',                          // link all'ateneo
+        color: '#007ea8',
+        logo: 'polito.jpeg',
     },
     {
         id: 'inglese',
         title: 'Certificazione di inglese',
-        org: 'Ente certificatore',        // es. Cambridge, IELTS...
-        period: '',
-        text: 'Inglese certificato, per lavorare con clienti e documentazione internazionali.',
-        url: '',
-        color: '#e5484d',
-        logo: '',
+        org: 'Cambridge English',        // es. Cambridge, IELTS...
+        period: '2022',
+        text: {
+            it: 'Inglese certificato, per lavorare con clienti e documentazione internazionali.',
+            en: ''
+        },
+        url: 'https://www.cambridgeenglish.org/',
+        color: '#00bdb6',
+        logo: 'cambridge.png',
     },
     {
         id: 'liceo',

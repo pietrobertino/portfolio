@@ -3,16 +3,20 @@ import cards from '../data/path';
 import PathCard from './PathCard';
 import PathArrow from './PathArrow';
 import Reveal from './Reveal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function AboutPath() {
+
+    const { t } = useLanguage();
+    const text = t.about.path;
+
     return (
         <section id="percorso" className="about-block journey">
             <div className="container">
                 <div className="about-head">
-                    <Reveal as="h2" from="up" className="section-title">Un percorso, non un piano prestabilito</Reveal>
+                    <Reveal as="h2" from="up" className="section-title">{text.title}</Reveal>
                     <Reveal as="p" from="up" delay={0.1} className="section-sub">
-                        Dagli studi tecnici alla formazione nello sviluppo web, fino ai primi progetti freelance:
-                        un percorso non lineare, tenuto insieme dalla curiosità per la tecnologia.
+                        {text.subtitle}
                     </Reveal>
                 </div>
 

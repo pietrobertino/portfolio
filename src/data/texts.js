@@ -42,18 +42,25 @@ const texts = {
             subtitle: 'Una selezione dei miei lavori recenti.',
             btn: 'Visita il sito'
         },
-        footer: {
-            stack: 'Costruito con React'
-        },
         about: {
-            title: 'Su di me',
             intro: {
-                p: "Sono Pietro, sviluppatore web freelance di Torino.Lavoro con clienti locali e da remoto in tutto il mondo, trasformando idee in siti web funzionali, curati e pensati per le persone che li utilizzeranno. Ho un livello C2 di inglese, che mi permette di lavorare senza problemi anche con clienti internazionali.Sono particolarmente interessato allo sviluppo e alla qualità del codice, ma non trascuro l'aspetto visivo: credo che un buon sito debba essere tanto piacevole da navigare quanto solido dal punto di vista tecnico. Essendo parte della generazione digitale, conosco da vicino le abitudini e le aspettative del pubblico più giovane.Questo mi permette di sviluppare esperienze web moderne, intuitive e capaci di parlare davvero a chi le utilizza. In poche parole, mi piace costruire cose che funzionano bene, hanno un bell'aspetto e non fanno venire voglia di chiudere la pagina dopo tre secondi."
+                title: 'Su di me',
+                p: [
+                    'Sono Pietro, sviluppatore web freelance. Realizzo siti e applicazioni su misura, dall’interfaccia al server, curando la chiarezza e i dettagli.',
+                    'Vengo da studi scientifici e da un percorso di formazione full stack. Ho imparato che i progetti migliori nascono ascoltando prima di scrivere codice: ti aiuto a capire cosa serve davvero e lo trasformo in qualcosa di concreto.'
+                ]
+            },
+            stack: {
+                title: 'Le tecnologie che uso',
+                subtitle: 'Gli strumenti con cui costruisco i miei progetti. Clicca su uno per scoprire di più.'
             },
             path: {
-                title: '',
-                p: ''
+                title: 'Un percorso, non un piano prestabilito',
+                subtitle: 'Dagli studi scientifici alla formazione nello sviluppo web, fino ai primi progetti freelance\: un percorso non lineare, tenuto insieme dalla curiosità per la tecnologia.'
             }
+        },
+        footer: {
+            stack: 'Costruito con React'
         }
     },
     en: {
@@ -97,18 +104,25 @@ const texts = {
             subtitle: 'A selection of my recent works.',
             btn: 'Visit site'
         },
-        footer: {
-            stack: 'Built with React'
-        },
         about: {
-            title: 'About me',
             intro: {
-                p: "I’m Pietro, a freelance web developer based in Turin, Ita+ly. I work with local businesses and remote clients worldwide, turning ideas into functional, well-crafted web products designed for the people who use them. With C2-level English, I collaborate smoothly with international clients as well. I care deeply about code quality and architecture without overlooking visual polish: a strong web product should feel great to use and hold up solidly under the hood. Growing up in the digital era gives me a close feel for modern habits and user expectations, helping me build intuitive experiences that genuinely connect with people. In short, I like building things that work reliably, look good, and don’t make visitors close the tab after three seconds."
+                title: 'About me',
+                p: [
+                    'I’m Pietro, a freelance web developer. I build custom websites and applications, from the interface to the server, with a focus on clarity and detail.',
+                    'I come from a scientific background and a full stack training path. I’ve learned that the best projects start by listening before writing code: I help you figure out what you really need and turn it into something concrete.'
+                ]
+            },
+            stack: {
+                title: 'Le tecnologie che uso',
+                subtitle: 'Gli strumenti con cui costruisco i miei progetti. Clicca su uno per scoprire di più.'
             },
             path: {
-                title: '',
-                p: ''
+                title: 'Un percorso, non un piano prestabilito',
+                subtitle: 'Dagli studi scientifici alla formazione nello sviluppo web, fino ai primi progetti freelance\: un percorso non lineare, tenuto insieme dalla curiosità per la tecnologia.'
             }
+        },
+        footer: {
+            stack: 'Built with React'
         }
     }
 }

@@ -11,7 +11,6 @@ import { ABOUT_NAV } from '../data/subnav';
 
 export default function AboutPage() {
     const { setHomePage } = usePage();
-    const { t } = useLanguage();
 
     useEffect(() => {
         setHomePage(false);
@@ -20,7 +19,7 @@ export default function AboutPage() {
     return (
         <>
             <SubNav items={ABOUT_NAV} />
-            <AboutIntro title={t.about.title} />
+            <AboutIntro />
             <AboutStack />
             <AboutPath />
             <AboutOutsideCode />
