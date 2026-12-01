@@ -59,8 +59,8 @@ export default function AppHeader() {
                     <div ref={menuRef} className="collapse navbar-collapse justify-content-end" id="navMenu">
                         <ul className="navbar-nav gap-md-4">
                             <li className="nav-item"><NavLink className="nav-link" to={`/${lang}`} end onClick={closeMenu}>Home</NavLink></li>
-                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}/projects`} onClick={closeMenu}>Progetti</NavLink></li>
-                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}/about`} onClick={closeMenu}>Su di me</NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}/projects`} onClick={closeMenu}>{text.projects}</NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}/about`} onClick={closeMenu}>{text.about}</NavLink></li>
                             <li className="nav-item mt-3 mt-md-0 ms-md-2" onClick={closeMenu}><LanguageToggle /></li>
                         </ul>
                     </div>

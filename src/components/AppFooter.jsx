@@ -6,6 +6,8 @@ import { useLanguage } from "../contexts/LanguageContext";
 
 export default function AppFooter() {
     const { t, lang } = useLanguage();
+    const text = t.footer;
+
     const footerRef = useRef(null);
     const reduce = useReducedMotion();
 
@@ -65,27 +67,27 @@ export default function AppFooter() {
                     {/* Colonna 1: Brand & Bio */}
                     <div className="footer-brand-col">
                         <div className="footer-brand">
-                            <span className="footer-logo-box" aria-hidden="true"></span>
+                            <span className="footer-logo-box" aria-hidden="true"><img src="/favicon.svg" alt="logo" className="h-100" /></span>
                             <span className="footer-brand-name">Pietro Bertino</span>
                         </div>
                         <p className="footer-tagline">
-                            {t?.footer?.tagline || "Sviluppatore web freelance. Siti e applicazioni su misura."}
+                            {text.tagline}
                         </p>
                     </div>
 
                     {/* Colonna 2: Pagine */}
                     <div className="footer-col">
-                        <h4 className="footer-heading">{t?.footer?.pages || "PAGINE"}</h4>
+                        <h4 className="footer-heading">{text.pages}</h4>
                         <nav className="footer-nav" aria-label="Footer navigation">
                             <Link to={`/${lang}`}>Home</Link>
-                            <Link to={`/${lang}/projects`}>Progetti</Link>
-                            <Link to={`/${lang}/about`}>Su di me</Link>
+                            <Link to={`/${lang}/projects`}>{t.header.projects}</Link>
+                            <Link to={`/${lang}/about`}>{t.header.about}</Link>
                         </nav>
                     </div>
 
                     {/* Colonna 3: Contatti con icone */}
                     <div className="footer-col">
-                        <h4 className="footer-heading">{t?.footer?.contacts || "CONTATTI"}</h4>
+                        <h4 className="footer-heading">{text.contacts}</h4>
                         <div className="footer-socials">
                             <a
                                 href="https://www.linkedin.com/in/pietro-bertino-60a0342a5/"
@@ -134,7 +136,7 @@ export default function AppFooter() {
                     <span className="footer-stack">{t?.footer?.stack || "Realizzato con React"}</span>
                     <button type="button" onClick={scrollToTop} className="footer-top-btn">
                         <ArrowUp size={14} />
-                        <span>{t?.footer?.backToTop || "Torna su"}</span>
+                        <span>{text.backToTop}</span>
                     </button>
                 </div>
             </div>

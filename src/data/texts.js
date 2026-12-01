@@ -4,9 +4,6 @@ const texts = {
     it: {
         header: {
             projects: 'Progetti',
-            services: 'Servizi',
-            workflow: 'Come lavoro',
-            contact: 'Contatti',
             about: 'Su di me'
         },
         home: {
@@ -67,16 +64,17 @@ const texts = {
             }
         },
         footer: {
-            stack: 'Costruito con React'
+            tagline: 'Sviluppatore web freelance. Siti e applicazioni su misura.',
+            pages: 'PAGINE',
+            contacts: 'CONTATTI',
+            stack: 'Costruito con React',
+            backToTop: 'Torna su'
         }
     },
     en: {
         header: {
             projects: 'Projects',
-            services: 'Services',
-            workflow: 'Workflow',
-            contact: 'Contact',
-            about: 'About'
+            about: 'About me'
         },
         home: {
             hero: {
@@ -136,7 +134,11 @@ const texts = {
             }
         },
         footer: {
-            stack: 'Built with React'
+            tagline: 'Freelance web developer. Tailored web apps and pages.',
+            pages: 'PAGES',
+            contacts: 'CONTACTS',
+            stack: 'Built with React',
+            backToTop: 'Go back up'
         }
     }
 };
