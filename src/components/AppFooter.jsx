@@ -67,7 +67,7 @@ export default function AppFooter() {
                     {/* Colonna 1: Brand & Bio */}
                     <div className="footer-brand-col">
                         <div className="footer-brand">
-                            <span className="footer-logo-box" aria-hidden="true"><img src="/favicon.svg" alt="logo" className="h-100" /></span>
+                            <span className="footer-logo-box" aria-hidden="true"><img src="/favicon2.svg" alt="logo" className="h-100" /></span>
                             <span className="footer-brand-name">Pietro Bertino</span>
                         </div>
                         <p className="footer-tagline">
