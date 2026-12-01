@@ -9,11 +9,12 @@ import WorkflowSection from "../components/WorkflowSection"
 import WhyMeSection from "../components/WhyMeSection"
 import SubNav from "../components/SubNav"
 import { HOME_NAV } from "../data/subnav"
+import SeoHead from "../components/SeoHead"
 
 
 export default function HomePage() {
 
-    const { lang } = useParams();
+    const { t, lang } = useParams();
     const location = useLocation();
 
     const { setLang } = useLanguage();
@@ -43,6 +44,10 @@ export default function HomePage() {
 
     return (
         <>
+            <SeoHead
+                title={t.home.seo.title}
+                description={t.home.seo.description}
+            />
             <SubNav items={HOME_NAV} />
             <HeroSpace />
             <ServicesSection />

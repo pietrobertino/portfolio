@@ -7,6 +7,10 @@ const texts = {
             about: 'Su di me'
         },
         home: {
+            seo: {
+                title: 'Pietro Bertino | Sviluppatore Web',
+                description: 'Portfolio di Pietro Bertino. Sviluppo applicazioni web moderne, veloci e su misura con React e JavaScript. Scopri i miei progetti e contattami.'
+            },
             hero: {
                 text1: 'Ciao, sono Pietro.',
                 text2: 'Creo software e applicazioni web per semplificare il lavoro delle aziende.',
@@ -35,11 +39,19 @@ const texts = {
             }
         },
         projects: {
+            seo: {
+                title: 'Progetti | Pietro Bertino - Portfolio Web',
+                description: 'Esplora i progetti web realizzati da Pietro Bertino: siti, web app e soluzioni frontend sviluppate con React e tecnologie moderne.'
+            },
             title: 'Progetti',
             subtitle: 'Una selezione dei miei lavori recenti.',
             btn: 'Visita il sito'
         },
         about: {
+            seo: {
+                title: 'Chi Sono | Pietro Bertino - Sviluppatore Web',
+                description: 'Scopri il mio percorso come sviluppatore web, le tecnologie che utilizzo ogni giorno (React, Vite, TypeScript) e il mio approccio allo sviluppo.'
+            },
             intro: {
                 title: 'Su di me',
                 p: [
@@ -77,6 +89,10 @@ const texts = {
             about: 'About me'
         },
         home: {
+            seo: {
+                title: 'Pietro Bertino | Web & Frontend Developer',
+                description: 'Portfolio of Pietro Bertino. I build modern, fast, and tailored web applications using React and JavaScript. Explore my work and get in touch.'
+            },
             hero: {
                 text1: 'Hi, I’m Pietro.',
                 text2: 'I build software and web applications to simplify business operations.',
@@ -105,11 +121,19 @@ const texts = {
             }
         },
         projects: {
+            seo: {
+                title: 'Projects | Pietro Bertino - Web Portfolio',
+                description: 'Explore web projects built by Pietro Bertino: websites, web apps, and frontend solutions crafted with React and modern web technologies.'
+            },
             title: 'Projects',
             subtitle: 'A selection of my recent work.',
             btn: 'Visit site'
         },
         about: {
+            seo: {
+                title: 'About Me | Pietro Bertino - Web Developer',
+                description: 'Learn more about my background as a web developer, my core tech stack (React, Vite, TypeScript), and how I build clean, user-focused web products.'
+            },
             intro: {
                 title: 'About me',
                 p: [
