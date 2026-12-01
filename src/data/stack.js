@@ -1,5 +1,6 @@
 import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaBootstrap, FaNodeJs, FaGitAlt } from 'react-icons/fa';
 import { SiExpress, SiMysql, SiPostgresql, SiVercel, SiRender, SiSupabase } from 'react-icons/si';
+import { VscVscode } from 'react-icons/vsc';
 
 const stack = [
     { name: 'HTML', icon: FaHtml5, color: '#E34F26', url: 'https://developer.mozilla.org/docs/Web/HTML' },
@@ -15,6 +16,9 @@ const stack = [
     { name: 'Render', icon: SiRender, color: '#46E3B7', url: 'https://render.com' },
     { name: 'Supabase', icon: SiSupabase, color: '#3ECF8E', url: 'https://supabase.com' },
     { name: 'Git', icon: FaGitAlt, color: '#F05032', url: 'https://git-scm.com' },
+    { name: 'VS Code', icon: VscVscode, color: '#007ACC', url: 'https://code.visualstudio.com' },
 ];
 
 export default stack;
+
+// e nell'array:

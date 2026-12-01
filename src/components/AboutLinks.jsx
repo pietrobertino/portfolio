@@ -1,35 +1,23 @@
-import { Linkedin, Github, ArrowUpRight } from 'react-bootstrap-icons';
+import { ArrowUpRight } from 'react-bootstrap-icons';
 import Reveal from './Reveal';
+import links from '../data/links';
+import { useLanguage } from '../contexts/LanguageContext';
 
-const LINKS = [
-    {
-        key: 'linkedin',
-        icon: Linkedin,
-        label: 'LinkedIn',
-        handle: 'Pietro Bertino',
-        href: 'https://www.linkedin.com/in/pietro-bertino-60a0342a5/',
-        from: 'left',
-    },
-    {
-        key: 'github',
-        icon: Github,
-        label: 'GitHub',
-        handle: '@pietrobertino',
-        href: 'https://github.com/pietrobertino',
-        from: 'right',
-    },
-];
 
 export default function AboutLinks() {
+
+    const { t } = useLanguage();
+    const text = t.about.links;
+
     return (
         <section id="link" className="about-block">
             <div className="container">
                 <div className="about-head">
-                    <Reveal as="h2" from="up" className="section-title">Altro su di me</Reveal>
+                    <Reveal as="h2" from="up" className="section-title">{text.title}</Reveal>
                 </div>
 
                 <div className="about-links">
-                    {LINKS.map((l, i) => {
+                    {links.map((l, i) => {
                         const Icon = l.icon;
 
                         return (

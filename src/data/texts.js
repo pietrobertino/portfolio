@@ -56,7 +56,14 @@ const texts = {
             },
             path: {
                 title: 'Un percorso, non un piano prestabilito',
-                subtitle: 'Dagli studi scientifici alla formazione nello sviluppo web, fino ai primi progetti freelance\: un percorso non lineare, tenuto insieme dalla curiosità per la tecnologia.'
+                subtitle: 'Dagli studi scientifici alla formazione nello sviluppo web, fino ai primi progetti freelance: un percorso non lineare, tenuto insieme dalla curiosità per la tecnologia.'
+            },
+            outsidecode: {
+                title: 'Fuori dal codice',
+                p1: 'Per quanto mi piaccia programmare, non vivo esclusivamente su VSCode. Sono curioso, mi piace sperimentare e difficilmente riesco a limitarmi a un solo interesse.'
+            },
+            links: {
+                title: 'Altro su di me'
             }
         },
         footer: {
@@ -101,7 +108,7 @@ const texts = {
         },
         projects: {
             title: 'Projects',
-            subtitle: 'A selection of my recent works.',
+            subtitle: 'A selection of my recent work.',
             btn: 'Visit site'
         },
         about: {
@@ -109,22 +116,29 @@ const texts = {
                 title: 'About me',
                 p: [
                     'I’m Pietro, a freelance web developer. I build custom websites and applications, from the interface to the server, with a focus on clarity and detail.',
-                    'I come from a scientific background and a full stack training path. I’ve learned that the best projects start by listening before writing code: I help you figure out what you really need and turn it into something concrete.'
+                    'I come from a scientific background and a full-stack training path. I’ve learned that the best projects start by listening before writing code: I help you figure out what you really need and turn it into something concrete.'
                 ]
             },
             stack: {
-                title: 'Le tecnologie che uso',
-                subtitle: 'Gli strumenti con cui costruisco i miei progetti. Clicca su uno per scoprire di più.'
+                title: 'Technologies I use',
+                subtitle: 'The tools I use to build my projects. Click on one to learn more.'
             },
             path: {
-                title: 'Un percorso, non un piano prestabilito',
-                subtitle: 'Dagli studi scientifici alla formazione nello sviluppo web, fino ai primi progetti freelance\: un percorso non lineare, tenuto insieme dalla curiosità per la tecnologia.'
+                title: 'A path, not a preset plan',
+                subtitle: 'From scientific studies to web development training and my first freelance projects: a non-linear journey held together by curiosity for technology.'
+            },
+            outsidecode: {
+                title: 'Beyond code',
+                p1: 'As much as I enjoy coding, I don’t live exclusively inside VS Code. I’m curious, I like experimenting, and I rarely stick to just one interest.'
+            },
+            links: {
+                title: 'More about me'
             }
         },
         footer: {
             stack: 'Built with React'
         }
     }
-}
+};
 
 export default texts;
