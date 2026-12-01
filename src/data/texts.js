@@ -1,5 +1,3 @@
-import projects from "./projects";
-
 const texts = {
     it: {
         header: {

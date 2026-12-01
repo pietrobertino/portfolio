@@ -5,7 +5,7 @@ import 'ldrs/react/Tailspin.css'
 export default function Loader() {
 
     return (
-        <div className=' d-flex align-items-center justify-content-center h-100'>
+        <div className='loader'>
             <Tailspin
                 size="100"
                 stroke="5"

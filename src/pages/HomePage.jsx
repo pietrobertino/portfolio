@@ -14,10 +14,10 @@ import SeoHead from "../components/SeoHead"
 
 export default function HomePage() {
 
-    const { t, lang } = useParams();
+    const { lang } = useParams();
     const location = useLocation();
 
-    const { setLang } = useLanguage();
+    const { t, setLang } = useLanguage();
     const { setHomePage } = usePage();
 
     useEffect(() => {
