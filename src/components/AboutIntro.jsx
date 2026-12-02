@@ -13,7 +13,7 @@ export default function AboutIntro() {
         <section id="intro" className="about-split about-split--intro">
             <Reveal from="left" className="h-100">
                 <AboutMedia
-                    src="/pictures/foto_di_me_2.webp"
+                    src="/pictures/foto_di_me_5.webp"
                     alt="Pietro Bertino"
                     tag="Web Developer · Freelance"
                 />
