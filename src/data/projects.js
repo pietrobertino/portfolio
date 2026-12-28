@@ -1,28 +1,29 @@
 const projects = [
     {
         id: 1,
-        img: 'booldog-screenshot.png',
+        slug: 'booldog',
+        img: '/projects/booldog-screenshot.png',
         title: 'Booldog E-Commerce',
         description: {
-            it: 'Negozio online dedicato alla vendita di prodotti per animali domestici, svolto in team. Ho implementato le pagine di ricerca dei prodotti, lavorando sia lato frontend sia backend, gestendo barra di ricerca, filtri ed ordinamento dei risultati.',
-            en: 'Online store dedicated to selling pet products, developed as a team project. I implemented the product search pages, working on both the frontend and backend, and handling the search bar, filters, and result sorting.'
+            it: 'E-commerce di prodotti per animali domestici, con un catalogo in cui i clienti trovano subito quello che cercano: barra di ricerca, filtri e ordinamento dei risultati. Ho curato l\'intera funzione di ricerca, dall\'interfaccia al server che elabora i risultati.',
+            en: 'Online store for pet products, with a catalog where customers find what they\'re looking for right away: search bar, filters and result sorting. I built the whole search feature, from the interface to the server that processes the results.'
         },
-        stack: ['React', 'Express.js', 'MySQL', 'Bootstrap', 'CSS'],
         link_github: 'https://github.com/pietrobertino/booldog',
         link_demo: 'https://booldog.vercel.app/'
     },
     {
         id: 2,
-        img: 'movie-db-screenshot.png',
-        title: 'Movie Database',
+        slug: 'game-night',
+        img: '/projects/game-night.png',
+        title: 'Game Night',
         description: {
-            it: "Web app per consultare un database di film: cliccando sul poster si accede ai dettagli del film, con la possibilità di leggere e aggiungere valutazioni e recensioni. Progetto sviluppato in autonomia, sia nel frontend sia nel backend.",
-            en: "Web app for browsing a movie database: clicking a poster opens the film's details, where users can read and add ratings and reviews.Built independently, covering both frontend and backend."
+            it: 'Web app pensata per smartphone tramite la quale giocare in gruppo a giochi di ruolo. Ogni partecipante si connette tramite il proprio telefono (anche senza registrazione, basta un nickname) alla stessa lobby, ed avviato un gioco, ognuno avrà la propria schermata specifica, dipendente dal gioco selezionato.',
+            en: 'Mobile web app designed for group role-playing games. Participants connect to a shared lobby via their phones—with optional guest entry using only a nickname—and receive a tailored interface depending on the active game.'
         },
-        stack: ['React', 'Express.js', 'MySQL', 'Bootstrap', 'CSS'],
-        link_github: 'https://github.com/pietrobertino/movie-database/tree/main',
-        link_demo: ''
+        link_github: 'https://github.com/pietrobertino/game_night',
+        link_demo: 'https://app.game-night.eu'
     }
+
 ];
 
 export default projects;

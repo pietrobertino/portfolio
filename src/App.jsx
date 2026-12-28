@@ -1,22 +1,37 @@
+import { lazy, Suspense } from "react"
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
-import HomePage from "./pages/HomePage"
 import { LanguageContextProvider } from "./contexts/LanguageContext"
-import Page404 from "./pages/Page404"
+import { PageContextProvider } from "./contexts/PageContext"
 import LanguageGuard from "./components/LanguageGuard"
+import DefaultLayout from "./layouts/DefaultLayout"
+
+// Caricamento immediato per la Home, lazy per le altre pagine
+import HomePage from "./pages/HomePage"
+import Loader from "./components/Loader"
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage"))
+const AboutPage = lazy(() => import("./pages/AboutPage"))
+const Page404 = lazy(() => import("./pages/Page404"))
 
 function App() {
-
   return (
     <LanguageContextProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route index element={<Navigate to='/it' replace />} />
-          <Route path="/:lang" element={<LanguageGuard />}>
-            <Route index element={<HomePage />} />
-          </Route>
-          <Route path="*" element={<Page404 />} />
-        </Routes>
-      </BrowserRouter>
+      <PageContextProvider>
+        <BrowserRouter>
+          <Suspense fallback={<Loader />}>
+            <Routes>
+              <Route index element={<Navigate to="/it" replace />} />
+              <Route path="/:lang" element={<LanguageGuard />}>
+                <Route element={<DefaultLayout />}>
+                  <Route index element={<HomePage />} />
+                  <Route path="projects" element={<ProjectsPage />} />
+                  <Route path="about" element={<AboutPage />} />
+                </Route>
+              </Route>
+              <Route path="*" element={<Page404 />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </PageContextProvider>
     </LanguageContextProvider>
   )
 }

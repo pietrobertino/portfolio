@@ -1,28 +1,67 @@
+import { useRef } from "react";
 import { useLanguage } from "../contexts/LanguageContext"
+import { usePage } from "../contexts/PageContext";
 import LanguageToggle from "./LanguageToggle";
+import { NavLink, useNavigate } from "react-router-dom";
 
 export default function AppHeader() {
 
-    const { t } = useLanguage()
+    const { t, lang } = useLanguage();
     const text = t.header;
 
+    const { homePage } = usePage();
+    const navigate = useNavigate();
+
+    const menuRef = useRef(null);
+    const togglerRef = useRef(null);
+
+    // chiude il menu mobile, se è aperto
+    const closeMenu = () => {
+        if (menuRef.current?.classList.contains('show')) togglerRef.current?.click();
+    };
+
+    const handleScroll = (e, id) => {
+        e.preventDefault();
+
+        if (homePage) {
+            // Se sei già in Home, scrolla direttamente
+            const element = document.getElementById(id);
+            if (element) element.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            // Se sei su un'altra pagina, naviga in Home passandoti l'ID dietro le quinte
+            navigate(`/${lang}`, { state: { scrollToId: id } });
+        }
+    };
 
     return (
         <header className='site-header'>
             <nav className="navbar navbar-expand-md py-3">
                 <div className="container">
-                    <a className="brand navbar-brand" href="#hero">Pietro Bertino</a>
-                    <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu"
-                        aria-expanded="false" aria-label="Apri il menu">
+                    <a
+                        className="brand navbar-brand"
+                        href="#hero"
+                        onClick={(e) => { handleScroll(e, 'hero'); closeMenu(); }}
+                    >
+                        Pietro Bertino
+                    </a>
+                    <button
+                        ref={togglerRef}
+                        className="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navMenu"
+                        aria-controls="navMenu"
+                        aria-expanded="false"
+                        aria-label="Apri il menu"
+                    >
                         <span className="navbar-toggler-icon"></span>
                     </button>
-                    <div className="collapse navbar-collapse justify-content-end" id="navMenu">
+                    <div ref={menuRef} className="collapse navbar-collapse justify-content-end" id="navMenu">
                         <ul className="navbar-nav gap-md-4">
-                            <li className="nav-item"><a className="nav-link" href="#progetti">{text.projects}</a></li>
-                            <li className="nav-item"><a className="nav-link" href="#competenze">{text.skills}</a></li>
-                            <li className="nav-item"><a className="nav-link" href="#chi-sono">{text.about}</a></li>
-                            <li className="nav-item"><a className="nav-link" href="#contatti">{text.contact}</a></li>
-                            <li className="nav-item mt-3 mt-md-0 ms-md-2"><LanguageToggle /></li>
+                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}`} end onClick={closeMenu}>Home</NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}/projects`} onClick={closeMenu}>{text.projects}</NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}/about`} onClick={closeMenu}>{text.about}</NavLink></li>
+                            <li className="nav-item mt-3 mt-md-0 ms-md-2" onClick={closeMenu}><LanguageToggle /></li>
                         </ul>
                     </div>
                 </div>

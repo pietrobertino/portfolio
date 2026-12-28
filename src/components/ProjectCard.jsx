@@ -1,27 +1,56 @@
-import { useLanguage } from "../contexts/LanguageContext"
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'react-bootstrap-icons';
+import { useLanguage } from '../contexts/LanguageContext';
+import Reveal from './Reveal';
 
-export default function ProjectCard({ projectObj }) {
 
-    const { lang } = useLanguage();
+
+export default function ProjectCard({ projectObj, index = 0 }) {
+    const { t, lang } = useLanguage();
+    const text = t.projects;
+
+    const right = index % 2 === 1;          // i progetti dispari hanno il testo a destra
+    const from = right ? 'right' : 'left';
+
+    // link al sito del progetto; se manca, apre la pagina interna del progetto
+    const external = Boolean(projectObj.link_demo);
+    const Tag = external ? 'a' : Link;
+    const linkProps = { href: projectObj.link_demo, target: '_blank', rel: 'noopener noreferrer' }
 
     return (
-        <div className="project-card">
-            <div className="project-thumb">
-                <img src={projectObj.img} alt={projectObj.title} />
-            </div>
-            <div className="card-body">
-                <h3>{projectObj.title}</h3>
-                <p className="desc">{projectObj.description[lang]}</p>
-                <div className="mb-3">
-                    {projectObj.stack.map(stack => (
-                        <span className="stack-tag" key={stack}>{stack}</span>
-                    ))}
+        <Tag id={`project-${projectObj.slug}`} className={`project-panel${right ? ' project-panel--right' : ''}`} {...linkProps}>
+            <img className="project-panel__img" src={projectObj.img} alt="" loading="lazy" />
+            <div className="project-panel__shade" />
+
+            <div className="container project-panel__inner">
+                <div className="project-panel__content">
+                    <Reveal from={from} className="project-panel__num">
+                        {String(index + 1).padStart(2, '0')}
+                    </Reveal>
+
+                    <Reveal as="h2" from={from} delay={0.1} className="project-panel__title">
+                        {projectObj.title}
+                    </Reveal>
+
+                    <Reveal as="p" from={from} delay={0.2} className="project-panel__desc">
+                        {projectObj.description[lang]}
+                    </Reveal>
+
+                    <Reveal from={from} delay={0.3} className="project-panel__tags">
+                        {projectObj.stack?.map((s) => (
+                            <span className="stack-tag" key={s}>{s}</span>
+                        ))}
+                    </Reveal>
+
+                    <Reveal from={from} delay={0.4}>
+                        <span className="project-panel__cta">
+                            {text.btn}
+                            <ArrowUpRight size={18} />
+                        </span>
+                    </Reveal>
                 </div>
-                <div className="project-links">
-                    <a href={projectObj.link_github} target="_blank" rel="noopener">GitHub →</a>
-                    {projectObj.link_demo && <a href={projectObj.link_demo} target="_blank" rel="noopener">Demo live →</a>}
-                </div>
             </div>
-        </div>
-    )
+        </Tag>
+    );
 }
+
