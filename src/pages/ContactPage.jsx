@@ -6,8 +6,6 @@ import ContactsSection from "../components/ContactsSection";
 import LinksSection from "../components/LinksSection";
 import CurriculumSection from "../components/CurriculumSection";
 import OtherContactsSection from "../components/OtherContactsSection";
-import SubNav from "../components/SubNav";
-import { CONTACT_NAV } from "../data/subnav";
 
 export default function ContactPage() {
 
@@ -24,11 +22,14 @@ export default function ContactPage() {
                 title={t.contact.seo.title}
                 description={t.contact.seo.description}
             />
-            <SubNav items={CONTACT_NAV} />
-            <ContactsSection />
-            <LinksSection />
-            <CurriculumSection />
-            <OtherContactsSection />
+            <div className="contact-page">
+                <ContactsSection />
+                <div className="container contact-page__duo">
+                    <LinksSection />
+                    <CurriculumSection />
+                </div>
+                <OtherContactsSection />
+            </div>
         </>
     )
 }

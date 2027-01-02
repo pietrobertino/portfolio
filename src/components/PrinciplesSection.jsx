@@ -39,7 +39,7 @@ export default function PrinciplesSection() {
     const directions = isWide ? DIRECTIONS_WIDE : DIRECTIONS_NARROW;
 
     return (
-        <section id="principles" className="border-top-section py-5">
+        <section id="principles" className="about-block">
             <div className="container">
 
                 <div className="about-head">

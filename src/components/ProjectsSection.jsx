@@ -19,7 +19,7 @@ export default function ProjectsSection() {
     const onMove = (e) => {
         mx.set(e.clientX);
         my.set(e.clientY);
-        setOver(Boolean(e.target.closest('.project-panel')));
+        setOver(Boolean(e.target.closest('.project-panel')) && !e.target.closest('.project-panel__cta'));
     };
 
     return (
