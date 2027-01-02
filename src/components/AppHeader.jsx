@@ -3,6 +3,7 @@ import { useLanguage } from "../contexts/LanguageContext"
 import { usePage } from "../contexts/PageContext";
 import LanguageToggle from "./LanguageToggle";
 import { NavLink, useNavigate } from "react-router-dom";
+import { Download } from 'react-bootstrap-icons';
 
 export default function AppHeader() {
 
@@ -68,10 +69,10 @@ export default function AppHeader() {
                         </ul>
                         <a
                             href={lang === 'it' ? '/cvs/CV_Pietro_Bertino.pdf' : '/cvs/CV.Pietro.Bertino.pdf'}
-                            className="btn btn-outline-accent"
+                            className="btn btn-accent btn-cv"
                             download={lang === 'it' ? 'CV_Pietro_Bertino.pdf' : 'CV.Pietro.Bertino.pdf'}
                         >
-                            CV
+                            <Download /> CV
                         </a>
                     </div>
                 </div>

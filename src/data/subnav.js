@@ -25,9 +25,4 @@ export const ABOUT_NAV = [
     { id: 'contact', label: { it: 'Contatti', en: 'Contact' } }
 ];
 
-export const CONTACT_NAV = [
-    { id: 'contact', label: { it: 'Contatti', en: 'Contacts' } },
-    { id: 'links', label: { it: 'Link', en: 'Links' } },
-    { id: 'cvs', label: { it: 'CV', en: 'CV' } },
-    { id: 'others', label: { it: 'Altri contatti', en: 'Other contacts' } },
-];
+

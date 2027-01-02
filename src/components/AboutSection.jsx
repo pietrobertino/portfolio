@@ -20,7 +20,7 @@ export default function AboutSection() {
             </Reveal>
 
             <div className="about-split__text">
-                <Reveal as="h2" from="right" className="about-title">{text.title}</Reveal>
+                <Reveal as="h2" from="right" className="section-title">{text.title}</Reveal>
 
 
                 <Reveal as="p" from="right" delay={0.15} className="about-lead">

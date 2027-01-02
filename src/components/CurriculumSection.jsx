@@ -1,6 +1,6 @@
 import { useLanguage } from "../contexts/LanguageContext";
 import Reveal from "./Reveal";
-import { ArrowDown, ArrowUpRight } from "react-bootstrap-icons";
+import { ArrowDown, ArrowUpRight, Eye, FileEarmarkArrowDown } from "react-bootstrap-icons";
 
 export default function CurriculumSection() {
 
@@ -18,16 +18,18 @@ export default function CurriculumSection() {
                     <Reveal from='left' delay={0.1} className="h-100">
                         <a
                             href={lang === 'it' ? '/cvs/CV_Pietro_Bertino.pdf' : '/cvs/CV.Pietro.Bertino.pdf'}
-                            className="about-link"
+                            className="about-link" style={{ '--c': 'var(--accent-soft)' }}
                             download={lang === 'it' ? 'CV_Pietro_Bertino.pdf' : 'CV.Pietro.Bertino.pdf'}
                         >
-                            {text.btn1}
+                            <span className="about-link__icon"><FileEarmarkArrowDown size={24} /></span>
+                            <strong>{text.btn1}</strong>
                             <ArrowDown className="about-link__arrow_down" size={20} />
                         </a>
                     </Reveal>
                     <Reveal from='right' delay={0.1} className="h-100">
-                        <a className="about-link" href={`/cvs/` + (lang === 'it' ? 'CV_Pietro_Bertino.pdf' : 'CV.Pietro.Bertino.pdf')} target="_blank" rel="noopener noreferrer">
-                            {text.btn2}
+                        <a className="about-link" style={{ '--c': 'var(--accent-soft)' }} href={`/cvs/` + (lang === 'it' ? 'CV_Pietro_Bertino.pdf' : 'CV.Pietro.Bertino.pdf')} target="_blank" rel="noopener noreferrer">
+                            <span className="about-link__icon"><Eye size={24} /></span>
+                            <strong>{text.btn2}</strong>
                             <ArrowUpRight className="about-link__arrow" size={20} />
                         </a>
                     </Reveal>
@@ -36,4 +38,3 @@ export default function CurriculumSection() {
         </section>
     )
 }
-

@@ -67,7 +67,7 @@ export default function AppFooter() {
                     {/* Colonna 1: Brand & Bio */}
                     <div className="footer-brand-col">
                         <div className="footer-brand">
-                            <span className="footer-logo-box" aria-hidden="true"><img src="/favicon3.svg" alt="logo" className="h-100" /></span>
+                            <span className="footer-logo-box" aria-hidden="true"><img src="/favicon3.svg" alt="" className="h-100" /></span>
                             <span className="footer-brand-name">Pietro Bertino</span>
                         </div>
                         <p className="footer-tagline">
@@ -132,10 +132,10 @@ export default function AppFooter() {
                                 <Telephone size={18} />
                             </a>
                         </div>
-                        <a href="#" className="footer-email">
+                        <a href="mailto:bertinopietro20@gmail.com" className="footer-email">
                             bertinopietro20@gmail.com
                         </a>
-                        <a href="#" className="footer-email">
+                        <a href="tel:+393703147020" className="footer-email">
                             +39 370 314 7020
                         </a>
                     </div>
@@ -143,7 +143,7 @@ export default function AppFooter() {
 
                 {/* Barra inferiore */}
                 <div className="footer-bottom">
-                    <span>© 2026 Pietro Bertino</span>
+                    <span>© {new Date().getFullYear()} Pietro Bertino</span>
                     <span className="footer-stack">{t?.footer?.stack || "Realizzato con React"}</span>
                     <button type="button" onClick={scrollToTop} className="footer-top-btn">
                         <ArrowUp size={14} />

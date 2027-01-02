@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'react-bootstrap-icons';
+import { ArrowUpRight, Github } from 'react-bootstrap-icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import Reveal from './Reveal';
 
@@ -18,9 +18,12 @@ export default function ProjectCard({ projectObj, index = 0 }) {
     // const linkProps = { href: projectObj.link_demo, target: '_blank', rel: 'noopener noreferrer' }
 
     return (
-        <Link to={`${projectObj.slug}`} className={`project-panel${right ? ' project-panel--right' : ''}`} >
+        <article className={`project-panel${right ? ' project-panel--right' : ''}`}>
             <img className="project-panel__img" src={projectObj.img} alt="" loading="lazy" />
             <div className="project-panel__shade" />
+
+            {/* copre tutto il pannello, senza contenere altri link */}
+            <Link to={projectObj.slug} className="project-panel__link" aria-label={projectObj.title} />
 
             <div className="container project-panel__inner">
                 <div className="project-panel__content">
@@ -37,34 +40,26 @@ export default function ProjectCard({ projectObj, index = 0 }) {
                     </Reveal>
 
                     <Reveal from={from} delay={0.3} className="project-panel__tags">
-                        {projectObj.stack?.map((s) => (
+                        {projectObj.texts[lang].stack.map((s) => (
                             <span className="stack-tag" key={s}>{s}</span>
                         ))}
                     </Reveal>
 
-                    {//un tag a o link non può essere figlio di un tag a o link
-                    /*
-                     <Reveal from={from} delay={0.4}>
-                        <a className="project-panel__cta" href={projectObj.link_demo} target='_blank' rel='noopener noreferrer' >
-                            {text.btnDemo}
-                            <ArrowUpRight size={18} />
-                        </a>
-                    </Reveal>
                     <Reveal from={from} delay={0.4}>
-                        <a className="project-panel__cta" href={projectObj.link_github} target='_blank' rel='noopener noreferrer' >
-                            {text.btnGit}
-                            <ArrowUpRight size={18} />
-                        </a>
+                        <div className="project-panel__actions">
+                            <Link className="project-panel__cta" to={projectObj.slug}>
+                                {text.btnLink} <ArrowUpRight />
+                            </Link>
+                            <a className="project-panel__cta" href={projectObj.link_demo} target="_blank" rel="noopener noreferrer">
+                                {text.btnDemo} <ArrowUpRight />
+                            </a>
+                            <a className="project-panel__cta" href={projectObj.link_github} target="_blank" rel="noopener noreferrer">
+                                <Github /> {text.btnGit}
+                            </a>
+                        </div>
                     </Reveal>
-                    <Reveal from={from} delay={0.4}>
-                        <Link className="project-panel__cta" to={`${projectObj.slug}`}  >
-                            {text.btnLink}
-                            <ArrowUpRight size={18} />
-                        </Link>
-                    </Reveal> */}
                 </div>
             </div>
-        </Link>
+        </article>
     );
 }
-
