@@ -41,7 +41,7 @@ export default function ProjectsSection() {
                     transition={{ duration: 0.25, ease: 'easeOut' }}
                     aria-hidden="true"
                 >
-                    <span>{lang === 'it' ? 'Visita' : 'Visit'}</span>
+                    <span>{lang === 'it' ? 'Scopri di più' : 'Find out more'}</span>
                     <ArrowUpRight size={18} />
                 </motion.div>
             </div>

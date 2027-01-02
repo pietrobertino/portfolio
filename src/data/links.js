@@ -8,6 +8,7 @@ const links = [
         handle: 'Pietro Bertino',
         href: 'https://www.linkedin.com/in/pietro-bertino-60a0342a5/',
         from: 'left',
+        color: '#0A66C2'
     },
     {
         key: 'github',
@@ -16,6 +17,7 @@ const links = [
         handle: '@pietrobertino',
         href: 'https://github.com/pietrobertino',
         from: 'right',
+        color: '#000000'
     },
 ];
 

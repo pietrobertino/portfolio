@@ -1,18 +1,15 @@
 import { Whatsapp, EnvelopeAtFill, TelephoneOutbound } from 'react-bootstrap-icons';
 
-const message = encodeURIComponent('Ciao, avrei bisogno di un sito web! ');
-const EMAIL = 'bertinopietro20@gmail.com';
+export default function getChannels(lang, withWhats) {
 
-
-const channels = {
-    it:
+    const channels =
         [
             {
-                key: 'whatsapp',
-                icon: Whatsapp,
-                label: 'WhatsApp',
-                title: 'Scrivimi su WhatsApp',
-                href: `https://wa.me/393703147020?text=${message}`,
+                key: 'phone',
+                icon: TelephoneOutbound,
+                label: lang === 'it' ? 'Telefono' : 'Phone',
+                title: lang === 'it' ? 'Chiamami' : 'Call me',
+                href: `tel:+393703147020`,
                 external: true,
                 from: 'left',
             },
@@ -20,51 +17,34 @@ const channels = {
                 key: 'mail',
                 icon: EnvelopeAtFill,
                 label: 'Email',
-                title: 'Sentiamoci via mail',
-                href: `mailto:${EMAIL}`,
+                title: lang === 'it' ? 'Sentiamoci via mail' : 'Let\'s get in touch by mail',
+                href: `mailto:bertinopietro20@gmail.com`,
                 external: false,
                 from: 'right',
-            },
-            {
-                key: 'phone',
-                icon: TelephoneOutbound,
-                label: 'Cellulare',
-                title: 'Chiamami',
-                href: `tel:+393703147020`,
-                external: true,
-                from: 'down',
-            }
-        ],
-    en:
-        [
-            {
-                key: 'whatsapp',
-                icon: Whatsapp,
-                label: 'WhatsApp',
-                title: 'Text me on WhatsApp',
-                href: `https://wa.me/393703147020?text=${message}`,
-                external: true,
-                from: 'left',
-            },
-            {
-                key: 'mail',
-                icon: EnvelopeAtFill,
-                label: 'Email',
-                title: 'Let\'s get in touch by mail',
-                href: `mailto:${EMAIL}`,
-                external: false,
-                from: 'right',
-            },
-            {
-                key: 'phone',
-                icon: TelephoneOutbound,
-                label: 'Phone',
-                title: 'Call me',
-                href: `tel:+393703147020`,
-                external: true,
-                from: 'down',
             }
         ]
-};
 
-export default channels;
+    if (withWhats) {
+        channels.push(
+            {
+                key: 'whatsapp',
+                icon: Whatsapp,
+                label: 'WhatsApp',
+                title: lang === 'it' ? 'Scrivimi su Whatsapp' : 'Text me on WhatsApp',
+                href: `https://wa.me/393703147020`,
+                external: true,
+                from: 'left',
+            }
+        )
+    }
+
+    return channels;
+}
+
+
+
+
+
+
+
+

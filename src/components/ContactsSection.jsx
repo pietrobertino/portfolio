@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ArrowUpRight, Copy, Check2 } from 'react-bootstrap-icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import Reveal from './Reveal';
-import channels from '../data/channels';
+import { Link, useLocation } from 'react-router-dom';
+import getChannels from '../data/channels';
 
 const EMAIL = 'bertinopietro20@gmail.com';
 const PHONE = '+393703147020';
@@ -10,10 +11,15 @@ const PHONE = '+393703147020';
 
 
 export default function ContactsSection() {
+
+    const location = useLocation();
+
     const { t, lang } = useLanguage();
     const text = t.home.contact;
     const [mailCopied, setMailCopied] = useState(false);
     const [phoneCopied, setPhoneCopied] = useState(false);
+
+    const channels = getChannels(lang, location.pathname === `/${lang}/contact`); //se siamo nella pagina dei contatti prendo anche whattsapp dai canali
 
     const copyEmail = async () => {
         try {
@@ -36,13 +42,22 @@ export default function ContactsSection() {
     };
 
     return (
-        <section id="contatti" className="border-top-section py-5">
+        <section id="contact" className="border-top-section py-5">
             <div className="container">
-                <Reveal as="h2" from="left" className="section-title">{text.title}</Reveal>
-                <Reveal as="p" from="left" delay={0.1} className="section-sub">{text.subtitle}</Reveal>
+                {
+                    location.pathname !== `/${lang}/contact` ?
+                        <>
+                            <Reveal as="h2" from="left" className="section-title">{text.title}</Reveal>
+                            <Reveal as="p" from="left" delay={0.1} className="section-sub">{text.subtitle}</Reveal>
+                        </>
+                        :
+                        <div className=' about-head'>
+                            <Reveal as="h2" from="left" className="section-title ">{t.contact.contactSection.title}</Reveal>
+                        </div>
+                }
 
                 <div className="contact-grid">
-                    {channels[lang].map((c, i) => {
+                    {channels.map((c, i) => {
                         const Icon = c.icon;
 
                         return (
@@ -73,29 +88,42 @@ export default function ContactsSection() {
                     })}
                 </div>
 
-                <Reveal from="up" delay={0.25} className="contact-copy-wrap">
-                    <span>{text.title2}</span>
-                    <button
-                        type="button"
-                        className={`contact-copy${mailCopied ? ' is-copied' : ''}`}
-                        onClick={copyEmail}
-                    >
-                        {EMAIL}
-                        {mailCopied ? <Check2 size={16} /> : <Copy size={16} />}
-                        <span className="visually-hidden" aria-live="polite">{mailCopied ? 'Copiato' : ''}</span>
-                    </button>
-                    <span>{text.title3}</span>
-                    <button
-                        type="button"
-                        className={`contact-copy${phoneCopied ? ' is-copied' : ''}`}
-                        onClick={copyNumber}
-                    >
-                        {PHONE}
-                        {phoneCopied ? <Check2 size={16} /> : <Copy size={16} />}
-                        <span className="visually-hidden" aria-live="polite">{phoneCopied ? 'Copiato' : ''}</span>
-                    </button>
-                </Reveal>
+                {//mostro il pulsante per arrivare alla pagina dei contatti solo se non sono nella pagina dei contatti
+                    location.pathname !== `/${lang}/contact` &&
+                    <>
+                        <Reveal from="up" delay={0.25} className="text-center mt-5">
+                            <Link to={`/${lang}/contact`} className="btn btn-outline-accent btn-lg px-5 py-3 contact-cta">
+                                {text.btn}
+                                <ArrowUpRight size={16} />
+                            </Link>
+                        </Reveal>
+
+                        <Reveal from="up" delay={0.3} className="contact-copy-wrap">
+                            <span>{text.title2}</span>
+                            <button
+                                type="button"
+                                className={`contact-copy${mailCopied ? ' is-copied' : ''}`}
+                                onClick={copyEmail}
+                            >
+                                {EMAIL}
+                                {mailCopied ? <Check2 size={16} /> : <Copy size={16} />}
+                                <span className="visually-hidden" aria-live="polite">{mailCopied ? 'Copiato' : ''}</span>
+                            </button>
+                            <span>{text.title3}</span>
+                            <button
+                                type="button"
+                                className={`contact-copy${phoneCopied ? ' is-copied' : ''}`}
+                                onClick={copyNumber}
+                            >
+                                {PHONE}
+                                {phoneCopied ? <Check2 size={16} /> : <Copy size={16} />}
+                                <span className="visually-hidden" aria-live="polite">{phoneCopied ? 'Copiato' : ''}</span>
+                            </button>
+                        </Reveal>
+                    </>
+                }
+
             </div>
-        </section>
+        </section >
     );
 }

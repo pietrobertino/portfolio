@@ -7,7 +7,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 export default function AppHeader() {
 
     const { t, lang } = useLanguage();
-    const text = t.header;
+    const pages = t.header;
 
     const { homePage } = usePage();
     const navigate = useNavigate();
@@ -59,10 +59,20 @@ export default function AppHeader() {
                     <div ref={menuRef} className="collapse navbar-collapse justify-content-end" id="navMenu">
                         <ul className="navbar-nav gap-md-4">
                             <li className="nav-item"><NavLink className="nav-link" to={`/${lang}`} end onClick={closeMenu}>Home</NavLink></li>
-                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}/projects`} onClick={closeMenu}>{text.projects}</NavLink></li>
-                            <li className="nav-item"><NavLink className="nav-link" to={`/${lang}/about`} onClick={closeMenu}>{text.about}</NavLink></li>
+                            {
+                                pages.map(page => (
+                                    <li key={page.path} className="nav-item"><NavLink className="nav-link" to={`/${lang}/${page.path}`} onClick={closeMenu}>{page.title}</NavLink></li>
+                                ))
+                            }
                             <li className="nav-item mt-3 mt-md-0 ms-md-2" onClick={closeMenu}><LanguageToggle /></li>
                         </ul>
+                        <a
+                            href={lang === 'it' ? '/cvs/CV_Pietro_Bertino.pdf' : '/cvs/CV.Pietro.Bertino.pdf'}
+                            className="btn btn-outline-accent"
+                            download={lang === 'it' ? 'CV_Pietro_Bertino.pdf' : 'CV.Pietro.Bertino.pdf'}
+                        >
+                            CV
+                        </a>
                     </div>
                 </div>
             </nav>

@@ -12,13 +12,13 @@ export default function ProjectCard({ projectObj, index = 0 }) {
     const right = index % 2 === 1;          // i progetti dispari hanno il testo a destra
     const from = right ? 'right' : 'left';
 
-    // link al sito del progetto; se manca, apre la pagina interna del progetto
-    const external = Boolean(projectObj.link_demo);
-    const Tag = external ? 'a' : Link;
-    const linkProps = { href: projectObj.link_demo, target: '_blank', rel: 'noopener noreferrer' }
+    // // link al sito del progetto; se manca, apre la pagina interna del progetto
+    // const external = Boolean(projectObj.link_demo);
+    // const Tag = external ? 'a' : Link;
+    // const linkProps = { href: projectObj.link_demo, target: '_blank', rel: 'noopener noreferrer' }
 
     return (
-        <Tag id={`project-${projectObj.slug}`} className={`project-panel${right ? ' project-panel--right' : ''}`} {...linkProps}>
+        <Link to={`${projectObj.slug}`} className={`project-panel${right ? ' project-panel--right' : ''}`} >
             <img className="project-panel__img" src={projectObj.img} alt="" loading="lazy" />
             <div className="project-panel__shade" />
 
@@ -42,15 +42,29 @@ export default function ProjectCard({ projectObj, index = 0 }) {
                         ))}
                     </Reveal>
 
-                    <Reveal from={from} delay={0.4}>
-                        <span className="project-panel__cta">
-                            {text.btn}
+                    {//un tag a o link non può essere figlio di un tag a o link
+                    /*
+                     <Reveal from={from} delay={0.4}>
+                        <a className="project-panel__cta" href={projectObj.link_demo} target='_blank' rel='noopener noreferrer' >
+                            {text.btnDemo}
                             <ArrowUpRight size={18} />
-                        </span>
+                        </a>
                     </Reveal>
+                    <Reveal from={from} delay={0.4}>
+                        <a className="project-panel__cta" href={projectObj.link_github} target='_blank' rel='noopener noreferrer' >
+                            {text.btnGit}
+                            <ArrowUpRight size={18} />
+                        </a>
+                    </Reveal>
+                    <Reveal from={from} delay={0.4}>
+                        <Link className="project-panel__cta" to={`${projectObj.slug}`}  >
+                            {text.btnLink}
+                            <ArrowUpRight size={18} />
+                        </Link>
+                    </Reveal> */}
                 </div>
             </div>
-        </Tag>
+        </Link>
     );
 }
 

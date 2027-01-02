@@ -15,7 +15,7 @@ export default function AboutIntro() {
                 <AboutMedia
                     src="/pictures/foto_di_me_5.webp"
                     alt="Pietro Bertino"
-                    tag="Web Developer · Freelance"
+                    tag="Pietro Bertino · Web Developer"
                 />
             </Reveal>
 

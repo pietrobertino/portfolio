@@ -30,19 +30,19 @@ const trackPointer = (e) => {
 
 
 
-export default function WhyMeSection() {
+export default function PrinciplesSection() {
 
     const { t, lang } = useLanguage();
-    const text = t.home.whyme;
+    const text = t.home.principles;
 
     const isWide = useMediaQuery(WIDE);
     const directions = isWide ? DIRECTIONS_WIDE : DIRECTIONS_NARROW;
 
     return (
-        <section id="why-me" className="border-top-section py-5">
+        <section id="principles" className="border-top-section py-5">
             <div className="container">
 
-                <div className="why-me-header">
+                <div className="about-head">
                     <Reveal as="h2" from="up" className="section-title">{text.title}</Reveal>
                     <Reveal as="p" from="up" delay={0.1} className="section-sub">{text.subtitle}</Reveal>
                 </div>

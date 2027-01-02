@@ -9,7 +9,10 @@ import DefaultLayout from "./layouts/DefaultLayout"
 import HomePage from "./pages/HomePage"
 import Loader from "./components/Loader"
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"))
+const SingleProjectPage = lazy(() => import("./pages/SingleProjectPage"))
+const WhatIBuildPage = lazy(() => import("./pages/WhatIBuildPage"))
 const AboutPage = lazy(() => import("./pages/AboutPage"))
+const ContactPage = lazy(() => import("./pages/ContactPage"))
 const Page404 = lazy(() => import("./pages/Page404"))
 
 function App() {
@@ -24,7 +27,10 @@ function App() {
                 <Route element={<DefaultLayout />}>
                   <Route index element={<HomePage />} />
                   <Route path="projects" element={<ProjectsPage />} />
+                  <Route path="projects/:projectSlug" element={<SingleProjectPage />} />
+                  <Route path="solutions" element={<WhatIBuildPage />} />
                   <Route path="about" element={<AboutPage />} />
+                  <Route path="contact" element={<ContactPage />} />
                 </Route>
               </Route>
               <Route path="*" element={<Page404 />} />
