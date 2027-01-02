@@ -15,7 +15,7 @@ export default function WorkflowSection() {
     const [desktop, setDesktop] = useState(() => window.matchMedia(DESKTOP).matches);
 
     const { t, lang } = useLanguage();
-    const text = t.home.workflow;
+    const text = t.whatibuild.workflow;
 
     // Segue il cambio di breakpoint
     useEffect(() => {

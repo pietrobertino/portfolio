@@ -1,61 +1,60 @@
-import { ChatDots, Palette, Lightning, PersonCheck } from 'react-bootstrap-icons';
 
+import { ChatDots, Palette, Lightning, CodeSlash } from 'react-bootstrap-icons';
 
 const strengths = {
     it: [
         {
             icon: ChatDots,
-            title: 'Comunicazione diretta',
+            title: 'Comunicazione e collaborazione',
             description:
-                'Niente giri di parole o tecnicismi inutili. Ti ascolto, faccio le domande giuste e ti tengo aggiornato durante tutto il progetto.'
+                'Credo che confrontarsi e condividere idee sia fondamentale nello sviluppo software. Mi piace ascoltare prospettive diverse, comunicare chiaramente e lavorare insieme per trovare le soluzioni migliori.'
         },
         {
             icon: Palette,
-            title: 'Occhio al design',
+            title: 'Esperienze intuitive',
             description:
-                'Un sito non deve solo funzionare: deve anche essere piacevole da utilizzare. Curo layout, dettagli e navigazione per creare un’esperienza coerente e intuitiva.'
+                'Un’applicazione dovrebbe essere semplice e piacevole da utilizzare. Presto attenzione alla chiarezza delle interfacce, alla navigazione e all’esperienza complessiva dell’utente.'
         },
         {
             icon: Lightning,
-            title: 'Soluzioni su misura',
+            title: 'Problem solving pragmatico',
             description:
-                'Ogni progetto ha esigenze diverse. Preferisco capire cosa serve davvero e costruire una soluzione concreta, senza complicare inutilmente le cose.'
+                'Mi piace affrontare problemi concreti, comprenderne le cause e trovare soluzioni efficaci. Preferisco approcci semplici e funzionali, evitando complessità che non portano un reale valore.'
         },
         {
-            icon: PersonCheck,
-            title: 'Un rapporto diretto',
+            icon: CodeSlash,
+            title: 'Codice pulito e manutenibile',
             description:
-                'Lavori direttamente con chi sviluppa il tuo sito. Nessun intermediario, passaggi inutili o informazioni perse per strada: le tue idee arrivano direttamente a chi le realizza.'
+                'Cerco di scrivere codice organizzato, leggibile e facile da mantenere. Una buona struttura e una chiara separazione delle responsabilità rendono i progetti più semplici da sviluppare, testare ed evolvere.'
         }
     ],
+
     en: [
         {
             icon: ChatDots,
-            title: 'Clear communication',
+            title: 'Communication & collaboration',
             description:
-                'No fluff or unnecessary jargon. I listen carefully, ask the right questions, and keep you updated throughout the project.'
+                'I believe sharing ideas and perspectives is essential in software development. I value clear communication, constructive feedback, and working together to find effective solutions.'
         },
         {
             icon: Palette,
-            title: 'Eye for design',
+            title: 'Intuitive experiences',
             description:
-                'Software and websites should not just work—they should feel good to use. I care about layout, details, and navigation to build an intuitive, cohesive experience.'
+                'Applications should be simple and enjoyable to use. I pay attention to interface clarity, navigation, and the overall user experience.'
         },
         {
             icon: Lightning,
-            title: 'Tailored solutions',
+            title: 'Practical problem-solving',
             description:
-                'Every business has different needs. I focus on what actually solves your problem and build a practical solution without overcomplicating things.'
+                'I enjoy tackling real-world problems, understanding their causes, and finding effective solutions. I prefer simple, functional approaches over unnecessary complexity.'
         },
         {
-            icon: PersonCheck,
-            title: 'Direct collaboration',
+            icon: CodeSlash,
+            title: 'Clean & maintainable code',
             description:
-                'You work directly with the developer building your product. No middlemen, extra layers, or lost context—your requirements go straight to the person implementing them.'
+                'I aim to write code that is organized, readable, and easy to maintain. A solid structure and clear separation of concerns make projects easier to develop, test, and evolve.'
         }
     ]
 };
-
-
 
 export default strengths;

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useMotionTemplate, useReducedMotion } from "framer-motion";
-import { Linkedin, Github, Whatsapp, Envelope, ArrowUp } from "react-bootstrap-icons";
+import { Linkedin, Github, Whatsapp, Envelope, ArrowUp, Telephone } from "react-bootstrap-icons";
 import { useLanguage } from "../contexts/LanguageContext";
 
 export default function AppFooter() {
@@ -80,8 +80,9 @@ export default function AppFooter() {
                         <h4 className="footer-heading">{text.pages}</h4>
                         <nav className="footer-nav" aria-label="Footer navigation">
                             <Link to={`/${lang}`}>Home</Link>
-                            <Link to={`/${lang}/projects`}>{t.header.projects}</Link>
-                            <Link to={`/${lang}/about`}>{t.header.about}</Link>
+                            {t.header.map(page => (
+                                <Link key={page.path} to={`/${lang}/${page.path}`} >{page.title}</Link>
+                            ))}
                         </nav>
                     </div>
 
@@ -108,7 +109,7 @@ export default function AppFooter() {
                                 <Github size={18} />
                             </a>
                             <a
-                                href="https://wa.me/390000000000"
+                                href="https://wa.me/393703147020"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="WhatsApp"
@@ -123,9 +124,19 @@ export default function AppFooter() {
                             >
                                 <Envelope size={18} />
                             </a>
+                            <a
+                                href="tel:+393703147020"
+                                aria-label="Telephone"
+                                className="footer-social-btn"
+                            >
+                                <Telephone size={18} />
+                            </a>
                         </div>
-                        <a href="mailto:bertinopietro20@gmail.com" className="footer-email">
+                        <a href="#" className="footer-email">
                             bertinopietro20@gmail.com
+                        </a>
+                        <a href="#" className="footer-email">
+                            +39 370 314 7020
                         </a>
                     </div>
                 </div>

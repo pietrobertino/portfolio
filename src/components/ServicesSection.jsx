@@ -8,7 +8,7 @@ import descCards from "../data/descCards";
 export default function ServicesSection() {
 
     const { t, lang } = useLanguage();
-    const text = t.home.services;
+    const text = t.whatibuild.services;
 
 
     return (

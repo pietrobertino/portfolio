@@ -1,15 +1,15 @@
 import HeroSpace from "../components/HeroSpace"
-import ServicesSection from "../components/ServicesSection"
 import ContactsSection from "../components/ContactsSection"
 import { useLanguage } from "../contexts/LanguageContext"
 import { useParams, useLocation } from "react-router-dom"
 import { useEffect } from "react"
 import { usePage } from "../contexts/PageContext"
-import WorkflowSection from "../components/WorkflowSection"
-import WhyMeSection from "../components/WhyMeSection"
+import PrinciplesSection from "../components/PrinciplesSection"
 import SubNav from "../components/SubNav"
 import { HOME_NAV } from "../data/subnav"
 import SeoHead from "../components/SeoHead"
+import StackSection from '../components/StackSection'
+import AboutSection from "../components/AboutSection"
 
 
 export default function HomePage() {
@@ -50,9 +50,9 @@ export default function HomePage() {
             />
             <SubNav items={HOME_NAV} />
             <HeroSpace />
-            <ServicesSection />
-            <WorkflowSection />
-            <WhyMeSection />
+            <StackSection />
+            <PrinciplesSection />
+            <AboutSection />
             <ContactsSection />
         </>
     )

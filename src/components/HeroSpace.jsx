@@ -5,13 +5,12 @@ import {
 } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
-import { scrollToSection } from '../utils/scrollToSection';
 
 const EASE = [0.22, 1, 0.36, 1];
 
 const EXTRA = {
-    it: { badge: 'Disponibile per nuovi progetti', url: 'latuaattivita.it' },
-    en: { badge: 'Available for new projects', url: 'yourbusiness.com' },
+    it: { badge: 'Disponibile per opportunità lavorative e collaborazioni freelance.', url: 'latuaattivita.it' },
+    en: { badge: 'Available for job opportunities and freelance collaborations. ', url: 'yourbusiness.com' },
 };
 
 const stagger = {
@@ -95,15 +94,13 @@ export default function HeroSpace() {
                     <motion.div className="d-flex gap-3 flex-wrap" variants={fromLeft}>
                         <Link to={`/${lang}/projects`} className="btn btn-accent px-4 py-2">{text.btn1}</Link>
                         <a
-                            href="#contatti"
+                            href={lang === 'it' ? '/cvs/CV_Pietro_Bertino.pdf' : '/cvs/CV.Pietro.Bertino.pdf'}
                             className="btn btn-outline-accent px-4 py-2"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                scrollToSection('contatti');
-                            }}
+                            download={lang === 'it' ? 'CV_Pietro_Bertino.pdf' : 'CV.Pietro.Bertino.pdf'}
                         >
                             {text.btn2}
                         </a>
+                        <Link to={`/${lang}/solutions`} className="btn btn-outline-accent px-4 py-2">{text.btn3}</Link>
                     </motion.div>
 
                     <motion.span className="hero-badge" variants={fromLeft}>
